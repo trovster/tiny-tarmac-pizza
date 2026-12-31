@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { modules } from './harness.mjs'
 
-const { server, result: [C, W, S, T, { Bot }] } = await modules(['world/County', 'world/World', 'game/Shift', 'game/Toppings', 'game/Bot'])
+const { server, result: [C, W, S, T, { Bot }, { Traffic }] } = await modules(['world/County', 'world/World', 'game/Shift', 'game/Toppings', 'game/Bot', 'world/Traffic'])
 after(() => server.close())
 const DT = 1 / 120, idle = { steer: 0, throttle: 0, brake: 0, handbrake: 0 }
 /** A shift of these jobs and nothing else, with nobody about. */
@@ -113,4 +113,13 @@ test('storage: the best time, the most tips and every star ever earned are kept,
   assert.deepEqual(best, { time: 100, stars: [true, true, true], tips: 30 }); assert.equal(record, false)
   assert([...kept.keys()].every(k => k.startsWith('tt-pizza:')))
   await other.close(); delete globalThis.localStorage
+})
+
+test('traffic: a car met nose to nose backs off, however long the truck stands there', () => {
+  const traffic = new Traffic(1, 240, 120), [car] = traffic.movers
+  const facing = car.path.at(car.s + 12), truck = { position: { x: facing.x, z: facing.z }, yaw: car.yaw + Math.PI, speed: 0 }
+  const gap = () => Math.hypot(car.x - facing.x, car.z - facing.z)
+  let nearest = Infinity, after = 0
+  for (let t = 0; t < 14 * 120; t++) { traffic.step(1 / 120, truck); if (gap() < nearest) { nearest = gap(); after = 0 } after = Math.max(after, gap()) }
+  assert(nearest < 10, 'it came up to the truck'); assert(after > nearest + 8, 'and went back')
 })

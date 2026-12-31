@@ -41,6 +41,25 @@ export function wet(g: Grid, t: Tile, rand: () => number) {
     blot(0x4c5a64, r * 1.14, x, z, y, a); blot(0x6f929f, r, x, z, y + 0.001, a); b.quad(0xa9cbd6, r * 1.3, 0.1, x - r * 0.3, z - r * 0.3, y + 0.002).quad(0xd9eef4, r * 0.6, 0.08, x + r * 0.5, z - r * 0.02, y + 0.002)
   }
 }
+/** The quay carries on over the river: slabs on a deck, with a red rail on the sides where the river comes and goes. */
+export function bridge({ solid }: { solid: Grid }, t: Tile, rand: () => number) {
+  const b = tileOf(solid, t), [c, r] = t
+  const wide = 17, tint = at(c + 1, r) === 'w' ? WET : QUAY // the banks too
+  b.box(shade(tint, 0.78), wide, 0.05, TILE)
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) b.box(shade(tint, 0.94 + rand() * 0.11), wide / 3 - 0.08, 0.07, 2.42, { x: (j - 1) * wide / 3, z: -3.75 + i * 2.5 })
+  for (const s of [-1, 1]) if (at(c, r + s) === 'r') {
+    b.box(0xb8483c, wide, 0.22, 0.3, { y: 0.95, z: s * 5 }).box(0xb8483c, wide, 0.14, 0.2, { y: 0.5, z: s * 5 })
+    for (let x = -8.3; x < 8.5; x += 16.6 / 7) b.box(shade(0xb8483c, 0.8), 0.34, 1.2, 0.34, { x, z: s * 5 })
+  }
+}
+/** Where the map ends on the sand: a harbour wall, out into the water, with the beach going on behind it. */
+export function breakwater({ solid }: { solid: Grid }) {
+  for (let r = 20; r < ROWS && (r < 22 || at(-1, r) === 's'); r++) {
+    const b = solid.at(0, r * TILE)
+    b.box(shade(STONE, r % 2 ? 0.96 : 1.02), 1.1, 1.7, TILE, { x: -5.95 })
+    for (let i = 0; i < 4; i++) b.box(shade(0xd9d0bd, i % 2 ? 0.94 : 1.02), 1.5, 0.24, 2.44, { x: -5.95, y: 1.7, z: -3.75 + i * 2.5 }).box(shade(STONE, 0.8), 0.06, 1.7, 0.1, { x: -5.38, z: -5 + i * 2.5 })
+  }
+}
 /** Along the water: a coping stone, a wall down to the tide line, tyres and ladders. Sand slopes in instead. */
 export function edging({ ground: g, solid: s, rand }: { ground: Grid; solid: Grid; rand: () => number }) {
   for (let r = 19; r < ROWS + OUT; r++) for (let c = -OUT; c < COLS + OUT; c++) {

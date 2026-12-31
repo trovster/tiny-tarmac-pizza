@@ -41,7 +41,8 @@ class Pointers {
   readonly root = new Group()
   private arrow = new Group()
   private marker = new Group()
-  private ring = ring(BAY, WHITE)
+  /** One for each place there is something to do: the counter, and every door there is a pizza on board for. */
+  private rings = Array.from({ length: 7 }, () => ring(BAY, WHITE))
   private tint = new MeshBasicMaterial({ color: WHITE, depthTest: false, transparent: true })
   private loose = new Map<number, Group>()
   constructor() {
@@ -53,21 +54,25 @@ class Pointers {
     const cone = new Mesh(new Batch().cone(WHITE, 1, 1.5, { y: 1.5, rx: Math.PI }, 4).geometry(), this.tint), shell = new Mesh(new Batch().cone(INK, 1.32, 1.95, { y: 1.72, rx: Math.PI }, 4).geometry(), dark)
     shell.renderOrder = 18; cone.renderOrder = 19
     this.marker.add(shell, cone)
-    this.root.add(this.arrow, this.marker, this.ring)
+    this.root.add(this.arrow, this.marker, ...this.rings)
   }
   update(run: Shift, truck: Vector3, time: number, visible: boolean) {
     const t = run.target ?? (run.dropped.length || !run.orders.some(o => o.state === 'aboard') || run.orders.some(o => o.state === 'ready') && run.atCounter ? run.goals[0] : undefined)
     const show = visible && !!t && !run.done
     this.marker.visible = show && !run.busy && t!.kind !== 'box' && Math.hypot(t!.x - truck.x, t!.z - truck.z) > 7
     this.arrow.visible = show && !!run.target && Math.hypot(t!.x - truck.x, t!.z - truck.z) > 16
-    this.ring.visible = show && t!.kind !== 'box'
+    const stops = visible && !run.done ? run.goals.filter(g => g.kind !== 'box') : []
+    this.rings.forEach((r, i) => {
+      const g = stops[i]
+      r.visible = !!g
+      if (g) { r.position.set(g.x, 0.16, g.z); r.rotation.y = -time * 0.4; r.scale.setScalar(1 + Math.sin(time * 5) * 0.03); r.material.color.set(g.kind === 'home' ? 0xffc85a : 0xffffff) }
+    })
     if (t) {
       const distance = Math.hypot(t.x - truck.x, t.z - truck.z) || 1, dx = (t.x - truck.x) / distance, dz = (t.z - truck.z) / distance
       this.tint.color.set(t.kind === 'counter' || t.kind === 'box' || t.kind === 'collect' ? WHITE : YELLOW)
       this.arrow.position.set(truck.x + dx * 6.4, 4 + run.onboard * 0.3, truck.z + dz * 6.4)
       this.arrow.rotation.y = Math.atan2(dx, dz); this.arrow.scale.setScalar(1.05 + Math.sin(time * 6) * 0.06)
       this.marker.position.set(t.x, (t.kind === 'box' ? 2 : 4.4) + Math.abs(Math.sin(time * 4)) * 0.9, t.z); this.marker.rotation.y = time * 2
-      this.ring.position.set(t.x, 0.16, t.z); this.ring.rotation.y = -time * 0.4; this.ring.scale.setScalar(1 + Math.sin(time * 5) * 0.03)
     }
     for (const [id, m] of this.loose) if (!run.dropped.some(b => b.id === id)) { m.removeFromParent(); this.loose.delete(id) }
     for (const d of run.dropped) {

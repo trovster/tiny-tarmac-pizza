@@ -16,7 +16,7 @@ One of the Odd Jobs in [Tiny Tarmac](https://games.trovster.com/tiny-tarmac/). Y
 
 The county has a town in the middle, desert to the west, forest to the east and a harbour along the south. It has three kinds of job.
 
-- **Dinner rush.** Several orders, each cooling at its own speed. Stop at the pizzeria, tap the tickets to choose what to load (up to six), then work out your own route. There is no arrow: there are house numbers on the roofs and doors, street names on the road, and a map that stops the clock while you read it.
+- **Dinner rush.** Several orders, each cooling at its own speed. Stop at the pizzeria, tap the tickets to choose what to load (up to six), then work out your own route. There is no arrow: there are house numbers on the roofs and doors, street names on the road, a ring on the road outside each door, and a map that stops the clock while you read it.
 - **Office party.** Twelve boxes in one tower, one address and a countdown. Swing it too far and the top box goes over the side; drive over it to pick it up.
 - **Wrong order.** Two homes have each other's pizza. Collect one, swap it, and take the other back before somebody takes a bite.
 
@@ -29,7 +29,7 @@ A pizza that goes stone cold is spoiled, and the third one ends the shift. So do
 | Shift | Where and when | Jobs | Par |
 | --- | --- | --- | --- |
 | Opening Night | Town, a golden evening | Two dinner rushes | 3:00 |
-| Lunch at the Gulch | Desert, midday | Dinner rush, office party | 2:25 |
+| Gulch Lunch | Desert, midday | Dinner rush, office party | 2:25 |
 | Wrong Turn | Forest, a rainy night | Dinner rush, wrong order | 2:20 |
 | Tide's In | Harbour, a misty morning | Dinner rush, wrong order, office party | 4:20 |
 | Christmas Eve | All over, at night in the snow | Dinner rush, wrong order, office party | 6:00 |

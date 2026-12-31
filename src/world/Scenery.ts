@@ -5,7 +5,7 @@ import { ADDRESSES, at, COLS, DIRS, numbersOn, PIZZERIA, ROWS, STREETS, TILE } f
 import type { Address } from './County'
 import type { Mood } from './Light'
 import { Batch, flat, Grid, seeded, shade, snow, snowy } from './Shapes'
-import { beach, edging, quay, water, WATER, wet } from './Shore'
+import { beach, breakwater, bridge, edging, quay, water, WATER, wet } from './Shore'
 import { pool, Things } from './Things'
 import { church, clock, countryside, lots, park, square, stall, street } from './Town'
 import type { Town } from './Town'
@@ -47,7 +47,7 @@ export class Scenery {
         else if (k === 'w') wet(ground, t, rand)
         else if (k === 's') beach(ground, t, rand)
         else if (k === '#') { quay(ground, t, rand); if (!ADDRESSES.some(a => a.col === c && a.row === r)) warehouse(kit, p, c) }
-        if (k === '=') for (const s of [-1, 1]) solid.at(p.x, p.z).box(0xb8483c, TILE, 0.35, 0.3, { y: 0.55, z: 0, x: 0 }).box(0xb8483c, 0.3, 0.9, TILE, { x: s * 4.85 })
+        if (k === '=') bridge(kit, t, rand)
       } else if (c < 13) desert(kit, t)
       else if (c > 30) forest(kit, t)
       else if (k === 'X') countryside(kit, c, r)
@@ -55,7 +55,7 @@ export class Scenery {
       else if (k === 'm' || k === '*') square(kit, t)
       else ground.at(p.x, p.z).quad(shade(PAVING, 0.9), TILE, TILE, 0, 0, 0.01)
     }
-    edging(kit)
+    edging(kit); breakwater(kit)
     lots(kit)
     park(kit, 200, 40, 15, 15)
     church(kit, 285, 125)

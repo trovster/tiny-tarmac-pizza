@@ -25,7 +25,7 @@ export interface ShiftDef { id: ShiftId; name: string; place: string; jobs: JobD
 /** par: the bot's time (s), a little rounded up, and checked by the tests. Beat it for the second star. */
 export const SHIFTS: ShiftDef[] = [
   { id: 'opening', name: 'Opening Night', place: 'Town', traffic: 2, seed: 3, par: 180, jobs: [{ kind: 'rush', to: [9, 22, 5], cool: [110, 130, 160] }, { kind: 'rush', to: [16, 27, 1], cool: [120, 90, 160] }] },
-  { id: 'lunch', name: 'Lunch at the Gulch', place: 'Desert', traffic: 4, seed: 5, par: 145, jobs: [{ kind: 'rush', to: [39, 40, 42], cool: [130, 120, 150] }, { kind: 'party', to: [38], clock: 100 }] },
+  { id: 'lunch', name: 'Gulch Lunch', place: 'Desert', traffic: 4, seed: 5, par: 145, jobs: [{ kind: 'rush', to: [39, 40, 42], cool: [130, 120, 150] }, { kind: 'party', to: [38], clock: 100 }] },
   { id: 'woods', name: 'Wrong Turn', place: 'Forest', traffic: 4, seed: 7, par: 140, jobs: [{ kind: 'rush', to: [43, 45, 46], cool: [140, 120, 160] }, { kind: 'swap', to: [44, 48], clock: 90 }] },
   { id: 'tide', name: 'Tide’s In', place: 'Harbour', traffic: 5, seed: 9, par: 260, jobs: [{ kind: 'rush', to: [31, 34, 36, 33], cool: [160, 110, 150, 100] }, { kind: 'swap', to: [32, 35], clock: 100 }, { kind: 'party', to: [36], clock: 90 }] },
   { id: 'christmas', name: 'Christmas Eve', place: 'Everywhere', traffic: 6, seed: 11, par: 360, jobs: [{ kind: 'rush', to: [3, 44, 33, 39], cool: [130, 180, 150, 200] }, { kind: 'swap', to: [12, 29], clock: 125 }, { kind: 'party', to: [48], clock: 120 }] },

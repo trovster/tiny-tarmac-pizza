@@ -45,7 +45,6 @@ export class UI {
         <div class="lockup">${LOGO}</div>
         <div class="levels"></div>
         <p class="keys"><span><kbd>← → ↑ ↓</kbd> or <kbd>WASD</kbd> Drive</span><span><kbd>1–6</kbd> Load a box</span><span><kbd>N</kbd> Map</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>H</kbd> Horn</span><span><kbd>R</kbd> Reset</span></p>
-        <button class="link howto">How to play</button>
       </section>
       <section class="hud" aria-label="Shift">
         <div class="card time"><b>0:00.0</b><span class="tips">£0</span><span class="bill"></span></div>
@@ -72,7 +71,6 @@ export class UI {
         <button class="big resume">${icons.play} Carry on</button>
         <button class="big plain restart">${icons.reset} Restart shift</button>
         <fieldset class="steering"><legend>Steering</legend>${(['buttons', 'stick'] as const).map(s => `<label><input type="radio" name="steering" value="${s}"><span>${s === 'stick' ? 'Thumbstick' : 'Buttons'}</span></label>`).join('')}</fieldset>
-        <button class="link howto">How to play</button>
         <button class="link menu">Clock off</button>
       </div></section>
       <section class="sheet chart" aria-label="Map of the county" hidden><div>
@@ -88,24 +86,13 @@ export class UI {
         <button class="big next"></button>
         <button class="big plain restart">${icons.reset} Work it again</button>
         <button class="link menu">Clock off</button>
-      </div></section>
-      <section class="sheet how" aria-label="How to play" hidden><div>
-        <h2>How to play</h2>
-        <ul>
-          <li><b>Dinner rush.</b> Load boxes at the pizzeria, in the order you fancy. Deliver by house number: there is no arrow, but there are street names and a map.</li>
-          <li><b>Office party.</b> Twelve boxes, one address, not long. Swing the tower and it comes down.</li>
-          <li><b>Wrong order.</b> Two homes have each other’s pizza. Swap them before somebody takes a bite.</li>
-          <li><b>The toppings slide.</b> Turn left and they drift right, brake hard and they pile up at the front. Drive smoothly and they stay. Swerve the other way to slide them back.</li>
-          <li><b>Three stars:</b> finish, beat the par time, and lose or spoil nothing.</li>
-        </ul>
-        <button class="big got">Got it</button>
       </div></section>`
     parent.append(this.root)
     this.root.querySelectorAll<HTMLElement>('[data-control]').forEach(el => input.bind(el, el.dataset.control as Control))
     input.bindStick(this.$('.stick'))
     const on = (s: string, f: () => void) => this.root.querySelectorAll(s).forEach(el => el.addEventListener('click', f))
     on('.resume', actions.resume); on('.map', actions.map); on('.closemap', actions.map); on('.sign', actions.map); on('.mini', actions.map)
-    on('.howto', () => { this.$('.how').hidden = false; this.$('.how .got').focus({ preventScroll: true }) }); on('.got', () => { this.$('.how').hidden = true }); on('.restart', actions.restart); on('.menu', actions.menu); on('.pause', actions.pause); on('.mute', actions.mute)
+    on('.restart', actions.restart); on('.menu', actions.menu); on('.pause', actions.pause); on('.mute', actions.mute)
     this.root.querySelectorAll<HTMLInputElement>('[name=steering]').forEach(el => { el.checked = el.value === this.steering; el.addEventListener('change', () => { this.steering = el.value as Steering; saveSteering(this.steering); this.applySteering() }) })
     this.applySteering()
     const touch = () => document.body.classList.add('touch')
@@ -124,7 +111,7 @@ export class UI {
 
   private screen(name: 'title' | 'playing' | 'paused' | 'chart' | 'results') {
     document.body.dataset.screen = name
-    this.$('.paused').hidden = name !== 'paused'; this.$('.results').hidden = name !== 'results'; this.$('.sheet.chart').hidden = name !== 'chart'; this.$('.how').hidden = true
+    this.$('.paused').hidden = name !== 'paused'; this.$('.results').hidden = name !== 'results'; this.$('.sheet.chart').hidden = name !== 'chart'
     this.$('.title').inert = name !== 'title'
   }
   title() {
@@ -132,7 +119,7 @@ export class UI {
     const list = this.$('.levels')
     list.innerHTML = SHIFTS.map((s, i) => {
       const best = loadBest(s.id), free = unlocked(i)
-      return `<button class="level ${s.id}" ${free ? '' : 'disabled'}><b>${s.name}</b><small>${free ? `${s.place} · ${best ? `best ${clockTime(best.time)}` : `beat ${clockTime(s.par)}`}` : `Finish ${SHIFTS[i - 1].name} first`}</small>${free ? starRow(best?.stars ?? [false, false, false]) : `<span class="lock">${icons.lock}</span>`}</button>`
+      return `<button class="level ${s.id}" ${free ? '' : 'disabled'}><b>${s.name}</b><small>${free ? best ? `best ${clockTime(best.time)}` : `beat ${clockTime(s.par)}` : `Finish ${SHIFTS[i - 1].name} first`}</small>${free ? starRow(best?.stars ?? [false, false, false]) : `<span class="lock">${icons.lock}</span>`}</button>`
     }).join('')
     list.querySelectorAll('button').forEach((el, i) => {
       el.addEventListener('click', () => this.actions.start(i))
