@@ -5,6 +5,8 @@ import type { Scene, WebGLRenderer } from 'three'
 export interface Mood { sun: number; power: number; from: [number, number, number]; sky: number; earth: number; fill: number; back: number; glow: number; haze: number; sea: [deep: number, shallow: number] }
 
 export class Light {
+  /** The light there is now. The site's picture of the county reads it. */
+  current?: Mood
   private sun = new DirectionalLight()
   private sky = new HemisphereLight()
   private from = new Vector3()
@@ -19,6 +21,7 @@ export class Light {
     scene.add(this.sun, this.sun.target, this.sky)
   }
   set(m: Mood) {
+    this.current = m
     this.sun.color.set(m.sun); this.sun.intensity = m.power; this.from.set(...m.from).normalize()
     this.sky.color.set(m.sky); this.sky.groundColor.set(m.earth); this.sky.intensity = m.fill
     ;(this.scene.background as Color).set(m.back)
