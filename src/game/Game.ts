@@ -58,7 +58,7 @@ class Pointers {
   update(run: Shift, truck: Vector3, time: number, visible: boolean) {
     const t = run.target ?? (run.dropped.length || !run.orders.some(o => o.state === 'aboard') || run.orders.some(o => o.state === 'ready') && run.atCounter ? run.goals[0] : undefined)
     const show = visible && !!t && !run.done
-    this.marker.visible = show && !run.busy && Math.hypot(t!.x - truck.x, t!.z - truck.z) > 7
+    this.marker.visible = show && !run.busy && t!.kind !== 'box' && Math.hypot(t!.x - truck.x, t!.z - truck.z) > 7
     this.arrow.visible = show && !!run.target && Math.hypot(t!.x - truck.x, t!.z - truck.z) > 16
     this.ring.visible = show && t!.kind !== 'box'
     if (t) {
