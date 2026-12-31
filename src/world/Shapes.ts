@@ -5,7 +5,7 @@ export type Colour = number | Color
 export interface Place { x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number; sx?: number; sy?: number; sz?: number }
 export const flat = () => new MeshLambertMaterial({ vertexColors: true })
 
-/** How much snow is lying, 0 to 1, on everything made with snowy(). Only on Boxing Day. */
+/** How much snow is lying, 0 to 1, on everything made with snowy(). Only at Christmas. */
 export const snow = { value: 0 }
 /** Like flat(), but snow settles on whatever faces up: thick on roofs, trees and pavements, driven thin on the road. */
 export const snowy = () => {
@@ -93,13 +93,13 @@ export class Batch {
     e.setAttribute('position', new BufferAttribute(new Float32Array([x, 0, z, x, 0, -z, x, h, 0, -x, 0, -z, -x, 0, z, -x, h, 0]), 3))
     return this.add(g, colour, place).add(e, end, place)
   }
-  /** A solid with any outline, given as [x, z] corners going round from +x towards +z. `top` shrinks the upper face, `cap` colours it. */
-  prism(colour: Colour, corners: [number, number][], h: number, place: Place = {}, top = 1, cap: Colour = colour) {
-    const side: number[] = [], lid: number[] = []
+  /** A solid with any outline, given as [x, z] corners going round from +x towards +z. `top` shrinks the upper face, or is its own outline, and `cap` colours it. */
+  prism(colour: Colour, corners: [number, number][], h: number, place: Place = {}, top: number | [number, number][] = 1, cap: Colour = colour) {
+    const side: number[] = [], lid: number[] = [], upper = typeof top === 'number' ? corners.map(([x, z]): [number, number] => [x * top, z * top]) : top
     corners.forEach(([x, z], i) => {
-      const [u, w] = corners[(i + 1) % corners.length]
-      side.push(x, 0, z, x * top, h, z * top, u, 0, w, u, 0, w, x * top, h, z * top, u * top, h, w * top)
-      lid.push(0, h, 0, u * top, h, w * top, x * top, h, z * top)
+      const j = (i + 1) % corners.length, [u, w] = corners[j], [a, b] = upper[i], [c, d] = upper[j]
+      side.push(x, 0, z, a, h, b, u, 0, w, u, 0, w, a, h, b, c, h, d)
+      lid.push(0, h, 0, c, h, d, a, h, b)
     })
     const g = new BufferGeometry(), l = new BufferGeometry()
     g.setAttribute('position', new BufferAttribute(new Float32Array(side), 3)); l.setAttribute('position', new BufferAttribute(new Float32Array(lid), 3))
