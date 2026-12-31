@@ -103,3 +103,14 @@ test('the bot gets through every shift inside par, with nothing lost or spoiled,
     assert(s.tips > s.results.length * 3, `${def.name}: £${s.tips}`)
   }
 })
+
+test('storage: the best time, the most tips and every star ever earned are kept, under this game’s own name', async () => {
+  const kept = new Map()
+  globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) }
+  const { server: other, result: [St] } = await modules(['game/Storage'])
+  St.saveBest('opening', 100, [true, true, false], 20)
+  const { best, record } = St.saveBest('opening', 120, [true, false, true], 30)
+  assert.deepEqual(best, { time: 100, stars: [true, true, true], tips: 30 }); assert.equal(record, false)
+  assert([...kept.keys()].every(k => k.startsWith('tt-pizza:')))
+  await other.close(); delete globalThis.localStorage
+})

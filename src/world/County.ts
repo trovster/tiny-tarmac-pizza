@@ -130,5 +130,5 @@ export function streetAt(col: number, row: number) {
 /** The numbers found along a street, as "7 to 12". */
 export function numbersOn(name: string) {
   const list = ADDRESSES.filter(a => streetOf(a) === name).map(a => a.number)
-  return list.length ? `${Math.min(...list)} to ${Math.max(...list)}` : ''
+  return list.length > 1 ? `${Math.min(...list)} to ${Math.max(...list)}` : String(list[0] ?? '')
 }

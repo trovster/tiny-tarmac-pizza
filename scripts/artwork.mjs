@@ -64,6 +64,27 @@ await run('document.fonts.ready.then(() => document.fonts.size)')
 await sleep(200)
 await shot('ui/logo.webp', 'webp', 90)
 
-// 3. Social card: to do, from the running game, once there is one.
+// 3. Social card: the running game, with the logo over it. The bot drives the office party as far as a town street; the light is the
+// first evening's, and the camera is the title screen's, which keeps the truck to the right.
+await open(new URL('?shift=2&unlock', URL_).href, 1200, 630)
+for (let t = 0; !await run('!!window.game && !document.getElementById("splash")'); t++) { if (t > 100) throw new Error('The game did not start: is npm run dev running?'); await sleep(200) }
+await run(`(async () => {
+  const { Bot } = await import('/src/game/Bot.ts')
+  const s = game.run, bot = new Bot(s), v = s.vehicle
+  for (let t = 0; t < 300 && !(s.job === 1 && s.onboard === 12 && v.speed > 5 && v.position.x < 185 && Math.abs(Math.sin(v.yaw)) > 0.98); t += 1 / 120) { s.step(1 / 120, bot.input(1 / 120)); s.events.length = 0 }
+  game.shown = s.onboard; game.bot = bot; game.mode = 'title'
+  game.mood('opening'); s.sway = 0.75
+  document.querySelector('.ui').hidden = true
+  // Headless Chrome may not be running frames, so draw one here, then put the camera where it is wanted and draw again.
+  game.last = performance.now(); game.frame()
+  game.view.update(v, v.position, 0, 0.22, true); game.draw()
+})()`)
+await sleep(450)
+const scene = (await send('Page.captureScreenshot', { format: 'png' })).data
+await page(`<style>${face}body{margin:0;width:1200px;height:630px;overflow:hidden;background:url(data:image/png;base64,${scene}) center/cover}
+div{position:absolute;inset:0;background:linear-gradient(90deg,${BG}d9 0,${BG}8c 36%,transparent 62%)}svg{position:absolute;left:44px;top:118px;width:640px;overflow:visible}</style><div></div>${LOGO}`, 1200, 630)
+await run('document.fonts.ready.then(() => document.fonts.size)')
+await sleep(300)
+await shot('img/og-image.jpg', 'jpeg', 84)
 ws.close()
 done()
