@@ -125,7 +125,7 @@ export function streetOf(a: Address) {
   return streetAt(c, r)
 }
 export function streetAt(col: number, row: number) {
-  return (STREETS.find(s => s.row === row && col >= s.from && col <= s.to) ?? STREETS.find(s => s.col === col && row >= s.from && row <= s.to))?.name ?? (at(col, row) === '.' ? 'a side street' : '')
+  return (STREETS.find(s => s.row === row && col >= s.from && col <= s.to) ?? STREETS.find(s => s.col === col && row >= s.from && row <= s.to))?.name ?? (at(col, row) === '.' ? 'A side street' : '')
 }
 /** The numbers found along a street, as "7 to 12". */
 export function numbersOn(name: string) {

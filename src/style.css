@@ -175,6 +175,9 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 .4em; }
 .why { margin: 0; text-align: center; }
 .why:empty, .lids:empty { display: none; }
 .lids { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 12px; text-align: center; }
+/* Never one on its own in the last row: five are three and two, and more are in fours. */
+.lids:has(> :nth-child(5)) { max-width: 184px; margin-inline: auto; }
+.lids:has(> :nth-child(6)) { max-width: 248px; }
 .lids li { display: grid; width: 56px; }
 .lids canvas { width: 56px; height: 56px; }
 .lids b { color: var(--yellow); font-size: 15px; }

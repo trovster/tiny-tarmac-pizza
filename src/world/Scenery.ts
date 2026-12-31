@@ -143,7 +143,8 @@ export class Scenery {
       const numbers = numbersOn(s.name), text = numbers ? `${s.name.toUpperCase()}  ${numbers.replace(' to ', '–')}` : s.name.toUpperCase()
       for (const i of spots) {
         const m = lettering(text, '#f1e9d6', Math.min(14, text.length * 0.62))
-        m.position.set((along ? i : s.col!) * TILE, 0.04, (along ? s.row! : i) * TILE); if (!along) m.rotation.y = Math.PI / 2
+        const x = along ? i : s.col!, z = along ? s.row! : i, lane = at(x, z) === '.' ? 1.9 : 0 // beside the line down the middle, where there is one
+        m.position.set(x * TILE + (along ? 0 : lane), 0.04, z * TILE + (along ? lane : 0)); if (!along) m.rotation.y = Math.PI / 2
         this.signs.push(m.material); this.root.add(m)
       }
     }
