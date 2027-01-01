@@ -44,11 +44,11 @@ Three stars a shift: finish it, beat par, and lose or spoil nothing. Finishing o
 | Steer | Left and right, or A and D | Arrows, or a thumbstick (set in the pause menu) |
 | Handbrake | Space | Hand button |
 | Load a box | 1 to 6, or Enter for all | Tap a ticket |
-| Map | M or Tab | Map button |
+| Map | N or Tab | Map button |
 | Horn | H | Tap the road |
 | Headlamps | L | |
 | Back on the road | R | Reset button |
-| Pause, sound | P or Escape, N | Buttons at the top |
+| Pause, sound | P or Escape, M | Buttons at the top |
 
 `?shift=1` to `?shift=5` starts a shift straight away, `?unlock` opens them all, and `?touch=1` shows the touch controls on a desktop.
 
